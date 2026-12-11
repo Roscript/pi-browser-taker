@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "pi-browser-taker",
+  "version": "0.29.1",
+  "description": "Send browser UI notes to Pi and execute explicitly enabled local agent commands.",
+  "permissions": ["activeTab", "scripting", "storage", "tabs", "alarms", "tabGroups", "offscreen", "debugger", "downloads", "webRequest", "contextMenus"],
+  "host_permissions": ["http://127.0.0.1/*", "http://*/*", "https://*/*"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_title": "pi-browser-taker", "default_popup": "popup.html"},
+  "options_page": "options.html",
+  "commands": {"start-picker": {"suggested_key": {"default": "Alt+Shift+A"}, "description": "Start Picker"}},
+  "content_scripts": [
+    {"matches": ["http://*/*", "https://*/*"], "js": ["content.js", "video-button.js"], "run_at": "document_idle", "all_frames": false},
+    {"matches": ["https://*.x.com/*", "https://*.twitter.com/*"], "js": ["photo-button.js"], "run_at": "document_idle", "all_frames": false}
+  ]
+}

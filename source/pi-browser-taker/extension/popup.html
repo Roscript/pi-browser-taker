@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pi-browser-taker</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <main>
+    <header><h1>pi-browser-taker</h1><a href="options.html" target="_blank" rel="noopener">设置</a></header>
+    <button class="primary picker" id="pick" type="button">选取网页元素 <kbd id="shortcut" hidden></kbd></button>
+    <p class="feedback" id="pickStatus" role="status"></p>
+    <section>
+      <div class="row"><label for="target">锁定的 Pi 会话</label><button class="compact" id="retry" type="button">重新连接</button></div>
+      <select id="target" disabled><option>正在查找会话…</option></select>
+      <p id="status" role="status">正在查找本地 Pi 实例…</p>
+    </section>
+    <section>
+      <label for="mode">浏览器控制模式</label>
+      <select id="mode" disabled>
+        <option value="OFF">OFF · 关闭自动控制</option>
+        <option value="AP">AP · 仅锁定会话</option>
+        <option value="FSD">FSD · 所有 Pi 实例</option>
+      </select>
+      <p class="mode-help">手动选取始终可用。开启控制可读取网页，写入限后台 pi 分组标签页。</p>
+      <p class="feedback" id="modeStatus" role="status"></p>
+    </section>
+    <section id="video" hidden>
+      <h2>X 媒体工具</h2>
+      <p>允许当前站点显示视频下载和多图拼接按钮。</p>
+      <button id="allow" type="button" disabled>允许当前站点</button>
+      <p class="feedback" id="videoStatus" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

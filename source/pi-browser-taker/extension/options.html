@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设置 · pi-browser-taker</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="settings">
+  <main>
+    <header><div><p class="product">pi-browser-taker</p><h1>扩展设置</h1></div></header>
+    <form id="settings">
+      <fieldset id="fields" disabled>
+        <section>
+          <h2>站点权限</h2>
+          <label for="origins">允许下载的站点</label>
+          <textarea id="origins" spellcheck="false" aria-describedby="siteHelp" placeholder="https://x.com"></textarea>
+          <p id="siteHelp">X 视频下载和多图拼接需要匹配此列表。浏览器控制另由弹窗中的模式和 pi 标签页分组管理。留空时关闭 X 媒体工具。</p>
+          <p>每项用换行、空格或逗号分隔。可填写来源（如 https://x.com）、主机名、仅匹配子域名的 *.example.org，或允许所有站点的 *。</p>
+        </section>
+        <section>
+          <h2>翻译</h2>
+          <label for="language">目标语言</label><input id="language" placeholder="简体中文">
+          <label for="model">Pi 模型</label><select id="model"><option value="">使用当前 Pi 模型</option></select>
+          <p id="modelStatus" role="status">翻译使用 Pi 已登录的模型。</p>
+        </section>
+        <details>
+          <summary>高级设置</summary>
+          <label for="maxHtml">HTML 字符上限</label>
+          <input id="maxHtml" type="number" min="1000" max="1000000" aria-describedby="htmlHelp">
+          <p id="htmlHelp">范围 1,000 至 1,000,000 字符，默认 80,000。</p>
+          <button id="reloadExtension" type="button">重新加载扩展</button>
+          <p>源码改动后点此生效，无需重启浏览器。会短暂断开 Pi 连接。已打开的网页可刷新以更新内容脚本。</p>
+          <div class="row">
+            <h2>Edge 远程调试</h2>
+            <button class="compact" id="debugCheck" type="button">检查连接</button>
+          </div>
+          <p id="debugStatus" role="status">用于让 Pi 在当前 Edge 实例里做端到端验证。</p>
+          <button id="debugOpen" type="button" hidden>打开 Edge 调试设置</button>
+        </details>
+        <footer><button class="primary" id="save" type="submit">保存设置</button></footer>
+      </fieldset>
+      <p class="feedback" id="status" role="status"></p>
+    </form>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

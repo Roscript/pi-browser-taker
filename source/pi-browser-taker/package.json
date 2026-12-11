@@ -1,0 +1,25 @@
+{
+  "name": "pi-browser-taker",
+  "version": "0.29.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:pi": "node --disable-warning=ExperimentalWarning --test test/pi-extension.test.ts",
+    "check": "node scripts/check.mjs"
+  },
+  "pi": {
+    "extensions": [
+      "./pi-bap/index.ts"
+    ]
+  },
+  "dependencies": {
+    "typebox": "1.3.27"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "ws": "8.21.3"
+  }
+}
